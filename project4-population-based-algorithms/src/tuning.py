@@ -66,6 +66,13 @@ SEARCH_SPACES = {
         "scaling_factor": [0.3, 0.5, 0.7, 0.9],
         "crossover_prob": [0.1, 0.3, 0.5, 0.9],
     },
+    "particle_swarm_optimization": {
+            "pop_size": [10, 20, 50],
+            "inertia": [0.4, 0.6, 0.7, 0.9],
+            "cognitive_update_rate": [1.0, 1.5, 2.0],
+            "social_update_rate": [1.0, 1.5, 2.0],
+            "n": [200, 500, 1000],
+    },
 }
 
 
