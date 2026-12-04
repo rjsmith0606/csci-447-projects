@@ -10,7 +10,7 @@ def differential_evolution(network: NeuralNetwork, X, y,
 
     population = initialize_population(network.layer_sizes, pop_size, rng) # Gaussian Distribution - LeCun Initialization
     fitness = evaluate_fitness(population, network, X, y)
-    
+    network.convergence_history = [float(min(pop_fitness))]
     for _ in range(n):
         for i in range(population.shape[0]):
             donor = mutation(population, i, scaling_factor, rng) # rand/1
@@ -20,6 +20,8 @@ def differential_evolution(network: NeuralNetwork, X, y,
             if offspring_fitness <= fitness[i]:
                 population[i] = offspring
                 fitness[i] = offspring_fitness
+
+        network.convergence_history.append(float(min(fitness)))
 
     network.set_weights(population[np.argmin(fitness)])
 

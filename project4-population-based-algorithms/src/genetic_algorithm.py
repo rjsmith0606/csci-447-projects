@@ -9,12 +9,14 @@ def genetic_algorithm(network: NeuralNetwork, X, y,
     
     population = initialize_population(network.layer_sizes, pop_size, rng) # Gaussian Distribution - LeCun Initialization
     pop_fitness = evaluate_fitness(population, network, X, y)
+    network.convergence_history = [float(min(pop_fitness))]
     for _ in range(n):
         parents = selection(population, pop_fitness, rng, k=tournament_size) # Tournament Selection
         offspring = crossover(parents, crossover_rate, rng) # Single Point Crossover
         offspring = mutation(offspring, mutation_rate, rng) # Gaussian Mutation
         offspring_fitness = evaluate_fitness(offspring, network, X, y) 
         population, pop_fitness = replacement(population, pop_fitness, offspring, offspring_fitness, k=tournament_size, rng=rng) # Steady-State Replacement
+        network.convergence_history.append(float(min(pop_fitness)))
 
     network.set_weights(population[np.argmin(pop_fitness)])  # Update network weights to best individual
     return population, pop_fitness
