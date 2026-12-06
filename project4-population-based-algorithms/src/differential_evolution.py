@@ -12,6 +12,8 @@ def differential_evolution(network: NeuralNetwork, X, y,
     fitness = evaluate_fitness(population, network, X, y)
 
 
+
+    network.convergence_history.append(float(np.min(fitness)))
     total = 2 * n # n = GA steps; 2 evals each
     evals = 0
     while evals < total:
@@ -26,6 +28,8 @@ def differential_evolution(network: NeuralNetwork, X, y,
             if offspring_fitness <= fitness[i]:
                 population[i] = offspring
                 fitness[i] = offspring_fitness
+
+        network.convergence_history.append(float(np.min(fitness)))
 
     network.set_weights(population[np.argmin(fitness)])
 

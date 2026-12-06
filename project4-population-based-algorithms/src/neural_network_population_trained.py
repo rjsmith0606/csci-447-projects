@@ -35,7 +35,7 @@ class NeuralNetwork:
         self.W, self.b = [], []
 
         self.activations = []     # filled by forward(), reused by backward()
-        self.loss_history = []
+        self.convergence_history = []
 
     def forward(self, X: np.ndarray):
         a = X
