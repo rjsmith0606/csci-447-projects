@@ -54,17 +54,17 @@ def holdout_split(n, y_labels=None, holdout_size=0.2, seed=0):
 # TODO - Finish hyperparameter search spaces for all three algorithms. The values below are just placeholders.
 SEARCH_SPACES = {
     "genetic_algorithm": {
-        "pop_size": [10, 20, 50],
-        "n": [200, 500, 1000],
-        "mutation_rate": [0.01, 0.05, 0.1, 0.2],
-        "crossover_rate": [0.6, 0.8, 0.9],
-        "tournament_size": [2, 3, 5],
+        "pop_size": [10, 20, 50], # (10-50)
+        "n": [200, 500, 1000], # Maybe lock at 1000
+        "mutation_rate": [0.01, 0.05, 0.1, 0.2], # (0.01-0.2)
+        "crossover_rate": [0.6, 0.8, 0.9], # (0.1-0.9)
+        "tournament_size": [2, 3, 5],  # (2-7)
     },
     "differential_evolution": {
-        "pop_size": [10, 20, 50],
-        "n": [50, 100, 200],
-        "scaling_factor": [0.3, 0.5, 0.7, 0.9],
-        "crossover_prob": [0.1, 0.3, 0.5, 0.9],
+        "pop_size": [10, 20, 50], # (10-50)
+        "n": [200, 500, 1000], # Maybe lock at 1000
+        "scaling_factor": [0.3, 0.5, 0.7, 0.9], # (0.0-2.0)
+        "crossover_prob": [0.1, 0.3, 0.5, 0.9], # (0.1-0.9)
     },
 }
 

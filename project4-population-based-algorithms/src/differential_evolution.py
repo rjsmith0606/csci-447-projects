@@ -10,11 +10,17 @@ def differential_evolution(network: NeuralNetwork, X, y,
 
     population = initialize_population(network.layer_sizes, pop_size, rng) # Gaussian Distribution - LeCun Initialization
     fitness = evaluate_fitness(population, network, X, y)
-    
-    for _ in range(n):
+
+
+    total = 2 * n # n = GA steps; 2 evals each
+    evals = 0
+    while evals < total:
         for i in range(population.shape[0]):
+            if evals >= total:
+                break
             donor = mutation(population, i, scaling_factor, rng) # rand/1
             offspring = crossover(population[i], donor, crossover_prob, rng) # binomial
+            evals += 1
 
             offspring_fitness = network.fitness(offspring, X, y)
             if offspring_fitness <= fitness[i]:
